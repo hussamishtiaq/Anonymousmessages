@@ -18,5 +18,5 @@ createdAt:{
 
 })
 
-const MessagesModel=(mongoose.models.Messagesa as  mongoose.Model<Message> )||mongoose.model<Message>("Messages",MessageSchema)
+const MessagesModel=(mongoose.models.Messages as  mongoose.Model<Message> )||mongoose.model<Message>("Messages",MessageSchema)
 export default MessagesModel

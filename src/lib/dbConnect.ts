@@ -9,6 +9,10 @@ async function dbConnect():Promise<void>{
         return
     }
     try {
+        if (!process.env.MONGODB_URI) {
+    throw new Error("MONGODB_URI is not defined");
+}
+console.log("MongoDB URI:", process.env.MONGODB_URI); // Debug
         const db=await mongoose.connect(process.env.MONGODB_URI||'',{})
         connection.isConnected=db.connections[0].readyState
         console.log("DB Connected  Successfully")

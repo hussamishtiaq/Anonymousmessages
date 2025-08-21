@@ -3,7 +3,7 @@ export  const usernameValidation=z.
 string()
 .min(2,"Username must be atleast 2 charachters")
 .max(20,"Username  must no more than  20 chrachters")
-.regex(/^[a-zA-Z0-9]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,"Username must not contain special charachters")
+ .regex(/^[a-zA-Z0-9]+$/, "Username must not contain special characters")
 
 export const signUpSchema=z.object({
     username:usernameValidation,

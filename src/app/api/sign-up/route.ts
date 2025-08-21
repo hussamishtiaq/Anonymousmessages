@@ -1,9 +1,10 @@
+export const runtime = "nodejs";  
 import { sendVerificationEmail } from "@/helper/sendVerificationemail";
 import dbConnect from "@/lib/dbConnect";
 import UserModel from "@/models/User.model";
 import bcrypt from "bcryptjs";
-import { success } from "zod";
-sendVerificationEmail;
+
+
 export async function POST(request: Request) {
   await dbConnect();
   try {
@@ -11,7 +12,7 @@ export async function POST(request: Request) {
     //Checking is Username exists if exists tell him that he username exits 
     const existingUserVerificatioByUserName = await UserModel.findOne({
       username,
-      isVerified: true,
+      isVarified: true,
     });
     if (existingUserVerificatioByUserName) {
       return Response.json(
@@ -96,7 +97,7 @@ return Response.json(
     return Response.json(
       {
         success: false,
-        message: "Error registering user ",
+        message: "Error registering user: ",error
       },
       {
         status: 500,
