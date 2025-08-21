@@ -3,6 +3,7 @@ import CredentialsProvider from "next-auth/providers/credentials"
 import bcrypt from "bcryptjs";
 import dbConnect from "@/lib/dbConnect";
 import UserModel from "@/models/User.model";
+import { email } from "zod";
 
 export const authOptions:NextAuthOptions={
 providers:[CredentialsProvider({
@@ -13,13 +14,15 @@ providers:[CredentialsProvider({
       password: { label: "Password", type: "password" }
     },
       async authorize(credentials:any):Promise<any>{
+        
 await dbConnect()
 try {
     const user=await UserModel.findOne(
+
         {
             $or:[
-                {email:credentials.identifier.email},
-                {username:credentials.identifier?.username}
+                {email:credentials.identifier},
+                {username:credentials.identifier}
             ]
         }
     )
