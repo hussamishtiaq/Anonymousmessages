@@ -2,18 +2,20 @@ import dbConnect from "@/lib/dbConnect";
 import UserModel from "@/models/User.model";
 import {z} from 'zod'
 import { verifySchema } from "@/schema/verifySchema";
-const VerifyQuerySchema=z.object({
-    code:verifySchema
-})
+// const VerifyQuerySchema=z.object({
+//     code:verifySchema
+// })
 
 export async function POST(request:Request) {
     await dbConnect()
     try {
         const {username,code}=await request.json()
+        console.log("CodeL",code)
         const queryParam={
     code:code
 }
-const result=VerifyQuerySchema.safeParse(queryParam)
+const result=verifySchema.safeParse(queryParam)
+
 if(!result.success){
     const formatedErrors=z.treeifyError(result.error)
     const VerifyError=formatedErrors.properties?.code?.errors||[]
