@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { Toaster } from "@/components/ui/sonner"
 
 // import { Geist, Geist_Mono } from "next/font/google";
-// import "./globals.css";
-import AuthProvider from "@/context/AuthProvider";
+import "@/app/globals.css";
+
+import Navbar from "@/components/build-component/Navbar";
 
 // const geistSans = Geist({
 //   variable: "--font-geist-sans",
@@ -26,18 +27,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <AuthProvider>
+   
+ 
 
     
-      <body
+      <
         // className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <Navbar/>
         {children}
-                <Toaster />
+          
 
-      </body>
-        </AuthProvider>
-    </html>
+      </>
+    
+ 
   );
 }

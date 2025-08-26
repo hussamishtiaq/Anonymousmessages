@@ -1,0 +1,27 @@
+[
+  {
+    "title": "Welcome",
+    "content": "Thanks for signing up! We’re glad to have you on board.",
+    "received": "2025-08-26T09:15:00Z"
+  },
+  {
+    "title": "Appointment Reminder",
+    "content": "You have an appointment scheduled tomorrow at 10:00 AM.",
+    "received": "2025-08-25T14:30:00Z"
+  },
+  {
+    "title": "System Update",
+    "content": "Our servers will be down for maintenance tonight from 12 AM to 2 AM.",
+    "received": "2025-08-24T20:45:00Z"
+  },
+  {
+    "title": "Discount Offer",
+    "content": "Get 20% off your next order with the code SAVE20.",
+    "received": "2025-08-23T18:10:00Z"
+  },
+  {
+    "title": "Feedback Request",
+    "content": "We’d love to hear your thoughts about our service. Please take a quick survey.",
+    "received": "2025-08-22T12:00:00Z"
+  }
+]

@@ -97,7 +97,7 @@ try {
     }
       return Response.json({
                 success:true,
-                isAcceptingMesages:foundUser.isAcceptingMessages,
+                isAcceptingMessages:foundUser.isAcceptingMessages,
                 message:"Got the message status",
                 foundUser
             },

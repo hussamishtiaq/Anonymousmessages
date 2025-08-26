@@ -11,7 +11,7 @@ export async function middleware(request: NextRequest) {
         url.pathname.startsWith("/sign-up")||
            url.pathname.startsWith("/verify")||
               url.pathname.startsWith("/sign-up")||
-                 url.pathname.startsWith("/") )){
+                 url.pathname === "/")){
  return NextResponse.redirect(new URL("/dashboard", request.url));
     }
       // If not logged in and trying to access protected routes
@@ -23,5 +23,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/sign-in", "/sign-up","/", "/verify/:path*"],
+  matcher: ["/sign-in", "/sign-up","/","/dashboard", "/verify/:path*"],
 };
